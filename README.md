@@ -2,11 +2,6 @@
 
 **A production-style customer churn prediction platform: model training with experiment tracking, a REST prediction API, an explainable web app, and automated data and model drift monitoring.**
 
-![CI](https://github.com/swathimol/churnguard/actions/workflows/ci.yml/badge.svg)
-
-> **Live demo:** _add your Streamlit link here_ &nbsp;|&nbsp; **API docs:** _add your Render URL_/docs
-
----
 
 ## What it does
 
