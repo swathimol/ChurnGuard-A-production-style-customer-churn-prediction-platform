@@ -1,0 +1,24 @@
+name: drift-monitor
+on:
+  schedule: [{ cron: "0 */6 * * *" }]   # every 6 hours
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch drift report            # needs secret API_URL
+        run: curl -sf "${{ secrets.API_URL }}/drift" -o drift.json && cat drift.json
+      - name: Fail the run if drift detected (GitHub emails you)
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("drift.json"))
+          if d.get("status") != "ok":
+              print("Not enough data yet, skipping"); sys.exit(0)
+          bad = (d["data_drift"]["dataset_drift"]
+                 or d["prediction_drift"]["status"] == "drift"
+                 or d["performance"].get("alert"))
+          print("DRIFT DETECTED, consider retraining" if bad else "No drift")
+          sys.exit(1 if bad else 0)
+          PY
