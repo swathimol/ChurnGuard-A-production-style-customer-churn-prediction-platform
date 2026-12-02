@@ -2,6 +2,7 @@
 
 **A production-style customer churn prediction platform: model training with experiment tracking, a REST prediction API, an explainable web app, and automated data and model drift monitoring.**
 
+https://colab.research.google.com/drive/1Q6byyFxyqFQyQgcdEKjnpVvSfJb96J2A?usp=sharing
 
 ## What it does
 
